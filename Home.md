@@ -4,6 +4,12 @@ Documentation and download of the SUIT SPM toolbox available [here](http://www.i
 
 ### SUIT workflow
 
+# h1
+
+## h2
+
+### h3
+
 1. **Convert to .nii**  Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
 
     **Output:**
