@@ -5,19 +5,19 @@ Documentation and download of the SUIT SPM toolbox available [here](http://www.i
 
 # SUIT workflow
 
-## 1. Convert to .nii
+### 1. Convert to .nii
 
 Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
 
-### Output
+**Output**
 
 * Skull-stripped anatomical image in .nii format: **anat_brain_suit.nii**
 
-## 2. Set origin
+### 2. Set origin
 
 Set origin of anatomical image to anterior commissure. (See video guide [here](https://www.youtube.com/watch?v=AwNJAUKLhqY)). Do this by opening SPM in MATLAB using `spm fmri` and clicking "Display" on the GUI. Select your anat_brain_suit.nii file. Having manually moved the crosshair onto the anterior commissure, look at the crosshair position in mm. Swap the sign of the coordinates and input into the "right," "forward," and "up" fields. For example, if you found the AC at -1.2, 3.4, -5.6, you would enter 1.2, -3.4, and 5.6 into the right, forward, and up fields, respectively. Then, in the crosshair position "mm" field, type "0 0 0." Select "reorient images" and select the anatomical file. 
 
-### Output
+**Output**
 
 * Anatomical image with origin set to AC: **anat_brain_suit.nii**
 
