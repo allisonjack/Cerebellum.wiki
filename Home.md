@@ -21,28 +21,28 @@ Set origin of anatomical image to anterior commissure. (See video guide [here](h
 
 * Anatomical image with origin set to AC: **anat_brain_suit.nii**
 
-## 3. Crop & mask anatomical
+### 3. Crop & mask anatomical
 
 Crop the anatomical and mask the cerebellum with `suit_isolate`. (See [gist](https://gist.github.com/allisonjack/12d7069bcbde0d368208) or suit_scripts.m). 
 
-### Output
+**Output**
   
 * Cropped anatomical image: **c_anat_brain_suit.nii**
 * Cerebellar mask: **c_anat_brain_suit_pcereb_corr.nii**
 
-## 4. Correct cerebellar mask
+### 4. Correct cerebellar mask
 
 Open the cropped image and mask using fslview (see [gist](https://gist.github.com/allisonjack/e1d35f07f033f37798fa)). You can look at the documentation for fslview [here](http://fsl.fmrib.ox.ac.uk/fsl/fslview/). Your c_anat_brain_suit.nii image will be your base image, and c_anat_brain_suit_pcereb_corr.nii will be the overlay. In the GUI, you can change the color of the overlay by opening the information dialog box by clicking on the small "i" in the navy blue circle at the bottom of the application. Color options are listed under the "lookup table options". Transparency can be adjusted using the slider at the bottom of the application. To edit the cerebellar mask, select the c_anat_brain_suit_pcereb_corr image in the overlay settings box at the bottom of the screen. Unlock the mask by de-selecting the padlock checkbox. Access the editing tools by clicking on the pencil icon at the top. Save the corrected mask as "c_anat_brain_suit_pcereb_corr_manual". Convert to correct filetype: `fslchfiletype NIFTI c_anat_brain_suit_pcereb_corr_manual cerebellar_mask.nii`. 
 
-### Output
+**Output**
 
 * Corrected cerebellar mask: **cerebellar_mask.nii**
 
-## 5. Register cropped anatomical into SUIT template space
+### 5. Register cropped anatomical into SUIT template space
 
 Use suit_normalize to normalize the cropped, masked anatomical into SUIT space (see suit_scripts.m).
 
-###Output
+**Output**
 
 * Anatomical image in SUIT space: **wsuit_mc_anat_brain_suit**
 * Deformation matrix: **mc_anat_brain_suit_snc.mat**
