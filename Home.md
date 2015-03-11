@@ -1,16 +1,13 @@
-### How to use SUIT
+# How to use SUIT
 
+## Online Documentation
 Documentation and download of the SUIT SPM toolbox available [here](http://www.icn.ucl.ac.uk/motorcontrol/imaging/suit.htm).
 
-### SUIT workflow
+# SUIT workflow
 
-# h1
+### 1. Convert to .nii
 
-## h2
-
-### h3
-
-1. **Convert to .nii**  Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
+Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
 
     **Output:**
 
