@@ -134,7 +134,18 @@ Merge cope and varcope images along the 4th dimension. (See "example fslmerge of
 
 ### 15. Run higher-level analysis
 
-Use FSL's flameo to run higher-level analysis since registration was not set at level one. (See "example_flameo_job"). Then run easythresh to perform cluster thresholding correction on the resulting statistical images:
+Use FSL's `flameo` to run higher-level analysis since registration was not set at level one. (See "example_flameo_job"). Then run `easythresh` to perform cluster thresholding correction on the resulting statistical images:
 
 `easythresh zstat1 ../SUIT_2mm_mask.nii.gz 2.3 0.05 ../SUIT_2mm.nii.gz zstat1_Age --mm`
+
+Run `cluster` to get local maxima:
+
+``
+
+**Output**
+
+* Full statistics output directory, including z-statistic images: **zstat1.nii.gz**
+* Thresholded statistics images: **thresh_zstat1_Age.nii.gz**
+* Cluster masks: **cluster_mask_zstat1_Age.nii.gz**
+* Cluster tables: **cluster_zstat1_Age.txt**
 
