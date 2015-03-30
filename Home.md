@@ -132,8 +132,6 @@ Merge cope and varcope images along the 4th dimension. (See "example fslmerge of
 * Design contrast: **design.con**
 * Design groups: **design.grp**
 
-
-
-
+### 15. Run higher-level analysis
 
 Use FSL's flameo to run higher-level analysis (since registration was not set at level one). 
