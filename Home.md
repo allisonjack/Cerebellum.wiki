@@ -114,10 +114,26 @@ Enter the filtered_func_suit_smooth.nii.gz file as your data file, and turn off 
 
 **Output**
 
-* Full level one feat directory, including: 
-* Contrast of parameter estimates image for contrast 3 **stats/cope3.nii.gz**
-* Variance (error) image for contrast 3 **stats/varcope3.nii.gz**
+* Full level one feat directory, including-->  
+* Contrast of parameter estimates image for contrast 3: **stats/cope3.nii.gz**
+* Variance (error) image for contrast 3: **stats/varcope3.nii.gz**
 
-### 14. Run higher-level analysis
+### 14. Prepare to run higher-level analysis
+
+Merge cope and varcope images along the 4th dimension. (See "example fslmerge of lvl1 cope images"). Use the FSL GUI > Misc > GLM Setup to create the necessary design files for your higher-level analysis. Make sure the merging of the statistics images matches the order in which you enter participants' information into the design file. Create a directory in which you keep your design files, 4D statistics files, a 2mm^3 resolution SUIT cerebellar mask and a 2mm^3 resolution SUIT template image.
+
+**Output**
+
+* 4D COPE image: **cope3_4D.nii.gz**
+* 4D VARCOPE image: **varcope3_4D.nii.gz**
+* SUIT mask: **SUIT_2mm_mask.nii.gz**
+* SUIT image: **SUIT_2mm.nii.gz**
+* Design matrix: **design.mat**
+* Design contrast: **design.con**
+* Design groups: **design.grp**
+
+
+
+
 
 Use FSL's flameo to run higher-level analysis (since registration was not set at level one). 
