@@ -81,12 +81,13 @@ Use suit_reslice to reslice the functional image from anatomical space into SUIT
 
 * Preprocessed 3D functional data in SUIT space: **wcmfiltered_func_highres_0143.nii**
 
-### 10. Re-merge functional slices.
+### 10. Re-merge functional slices and register mean functional to high-res.
 
-
+Use mergeFX_flirtmeanFX.sh (`source ~/.bashrc; cd /scratch/aj349/BIOPOINT_CRBLM/SCRIPTS/; ./mergeFX_flirtmeanFX.sh -I AC1445`) to merge the 3D functional slices in SUIT space back into a 4D image, and to register the mean_func image from the prestatistics FEAT directory into high-resolution anatomical space.
 
 **Output**
 
 * Preprocessed 4D functional data in SUIT space: **filtered_func_suit.nii.gz**
+* Mean functional image in high-resolution anatomical space: **mean_func_highres.nii**
 
 
