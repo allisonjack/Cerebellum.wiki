@@ -100,5 +100,24 @@ Use reslice_meanfx.m to reslice the mean_func image into SUIT space. This is nec
 
 `fslchfiletype NIFTI_GZ wcmmean_func_highres.nii mean_func_suit.nii.gz`
 
- ### 12. 
+ ### 12. Smooth the preprocessed functional image.
 
+Use FSL's SUSAN (suit_smooth.sh) to spatially smooth the 4D functional image in SUIT space. This is necessary for prewhitening to run correctly in the level one statistics + poststatistics analysis. 
+
+**Output**
+
+* Preprocessed, smoothed functional data in SUIT space. **filtered_func_suit_smooth.nii.gz**
+
+### 13. Run statistics + post-statistics at level one
+
+Enter the filtered_func_suit_smooth.nii.gz file as your data file, and turn off all registration. 
+
+**Output**
+
+* Full level one feat directory, including: 
+* Cope image **stats/cope3.nii.gz**
+* Varcope image **stats/varcope3.nii.gz**
+
+
+
+###
