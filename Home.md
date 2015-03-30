@@ -71,7 +71,9 @@ Register each filtered_func volume to high-resolution anatomical space using fun
 
 ### Reslice
 
-9. Use suit_reslice to reslice the functional image from anatomical space into SUIT space, using the deformation matrix found in step 5. Call reslice_louise.m on the cluster using: `cd /scratch/aj349/BIOPOINT_CRBLM/ADULT/SUIT/AC1564/FILTERED_FX; /usr/local/cluster/bin/matlab -nodisplay -nojvm -nosplash < /scratch/aj349/BIOPOINT_CRBLM/SCRIPTS/reslice_louise.m > MatlabRun.out 2> MatlabRun.err`
+9. Use suit_reslice to reslice the functional image from anatomical space into SUIT space, using the deformation matrix found in step 5. Call reslice_louise.m on the cluster using: `cd /scratch/aj349/BIOPOINT_CRBLM/ADULT/SUIT/AC1564/FILTERED_FX; /usr/local/cluster/bin/matlab -nodisplay -nojvm -nosplash < /scratch/aj349/BIOPOINT_CRBLM/SCRIPTS/reslice_louise.m > MatlabRun.out 2> MatlabRun.err` and a SimpleQueue call: `SimpleQueue gen 4.1 aj349 reslice1 job1 > job1.pbs` Split the jobfiles into manageable chunks--10-12 lines/subjects.
+
+ 
 
 
 
