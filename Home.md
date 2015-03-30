@@ -90,4 +90,6 @@ Use mergeFX_flirtmeanFX.sh (`source ~/.bashrc; cd /scratch/aj349/BIOPOINT_CRBLM/
 * Preprocessed 4D functional data in SUIT space: **filtered_func_suit.nii.gz**
 * Mean functional image in high-resolution anatomical space: **mean_func_highres.nii**
 
+### 11. Reslice mean functional image into SUIT space.
+
 
