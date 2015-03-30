@@ -140,12 +140,14 @@ Use FSL's `flameo` to run higher-level analysis since registration was not set a
 
 Run `cluster` to get local maxima:
 
-``
+`cluster --in=thresh_zstat1_Age.nii.gz --thresh=2.3 --olmax=lmax_zstat1_Age.txt`
 
 **Output**
 
 * Full statistics output directory, including z-statistic images: **zstat1.nii.gz**
 * Thresholded statistics images: **thresh_zstat1_Age.nii.gz**
 * Cluster masks: **cluster_mask_zstat1_Age.nii.gz**
-* Cluster tables: **cluster_zstat1_Age.txt**
+* Cluster peak tables: **cluster_zstat1_Age.txt**
+* Cluster local maxima tables: **lmax_zstat1_Age.txt**
+
 
