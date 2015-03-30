@@ -115,9 +115,9 @@ Enter the filtered_func_suit_smooth.nii.gz file as your data file, and turn off 
 **Output**
 
 * Full level one feat directory, including: 
-* Cope image **stats/cope3.nii.gz**
-* Varcope image **stats/varcope3.nii.gz**
+* Contrast of parameter estimates image for contrast 3 **stats/cope3.nii.gz**
+* Variance (error) image for contrast 3 **stats/varcope3.nii.gz**
 
+### 14. Run higher-level analysis
 
-
-###
+Use FSL's flameo to run higher-level analysis (since registration was not set at level one). 
