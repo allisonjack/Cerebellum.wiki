@@ -75,7 +75,7 @@ Register each filtered_func volume to high-resolution anatomical space using fun
 
 ### 9. Reslice functional slices into SUIT space. 
 
-Use suit_reslice to reslice the functional image from anatomical space into SUIT space, using the deformation matrix found in step 5. Call reslice_louise.m on the cluster using a jobfile, e.g., `cd /scratch/aj349/BIOPOINT_CRBLM/ADULT/SUIT/AC1564/FILTERED_FX; /usr/local/cluster/bin/matlab -nodisplay -nojvm -nosplash < /scratch/aj349/BIOPOINT_CRBLM/SCRIPTS/reslice_louise.m > MatlabRun.out 2> MatlabRun.err` and a SimpleQueue call: `SimpleQueue gen 4.1 aj349 reslice1 job1 > job1.pbs` Split the jobfiles into manageable chunks--10-12 lines/subjects.
+Use suit_reslice to reslice the functional image from anatomical space into SUIT space, using the deformation matrix found in step 5. Call reslice_louise.m on the cluster using a jobfile (see example_reslice_job) and a SimpleQueue call: `SimpleQueue gen 4.1 aj349 reslice1 job1 > job1.pbs` Split the jobfiles into manageable chunks--10-12 lines/subjects.
 
 **Output**
 
@@ -92,4 +92,13 @@ Use mergeFX_flirtmeanFX.sh (`source ~/.bashrc; cd /scratch/aj349/BIOPOINT_CRBLM/
 
 ### 11. Reslice mean functional image into SUIT space.
 
+Use reslice_meanfx.m to reslice the mean_func image into SUIT space. This is necessary because the mean_functional image is used during smoothing.
+
+**Output**
+
+* Mean functional image in SUIT space: **wcmmean_func_highres.nii**
+
+`fslchfiletype NIFTI_GZ wcmmean_func_highres.nii mean_func_suit.nii.gz`
+
+ ### 12. 
 
