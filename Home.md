@@ -40,7 +40,7 @@ Open the cropped image and mask using fslview (see [gist](https://gist.github.co
 
 ### 5. Register cropped anatomical into SUIT template space
 
-Use suit_normalize to normalize the cropped, masked anatomical into SUIT space (see suit_scripts.m).
+Use suit_normalize to normalize the cropped, masked anatomical into SUIT space (see normalize.m).
 
 **Output**
 
@@ -120,7 +120,7 @@ Enter the filtered_func_suit_smooth.nii.gz file as your data file, and turn off 
 
 ### 14. Prepare to run higher-level analysis
 
-Merge cope and varcope images along the 4th dimension. (See "example fslmerge of lvl1 cope images"). Use the FSL GUI > Misc > GLM Setup to create the necessary design files for your higher-level analysis. Make sure the merging of the statistics images matches the order in which you enter participants' information into the design file. Create a directory in which you keep your design files, 4D statistics files, a 2mm^3 resolution SUIT cerebellar mask and a 2mm^3 resolution SUIT template image.
+Merge cope and varcope images along the 4th dimension. (See fslmerge.sh). Use the FSL GUI > Misc > GLM Setup to create the necessary design files for your higher-level analysis. Make sure the merging of the statistics images matches the order in which you enter participants' information into the design file. Create a directory in which you keep your design files, 4D statistics files, a 2mm^3 resolution SUIT cerebellar mask and a 2mm^3 resolution SUIT template image.
 
 **Output**
 
