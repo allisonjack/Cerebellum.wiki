@@ -1,8 +1,7 @@
 <div about="https://github.com/allisonjack/Cerebellum/" xmlns:cc="http://creativecommons.org/ns#">
-This page, by
+These materials, by
 <a property="cc:attributionName"
-rel="cc:attributionURL" href="https://github.com/allisonjack/Cerebellum">
-Allison Jack
+rel="cc:attributionURL" href="https://github.com/allisonjack/Cerebellum">Allison Jack
 </a>,
 is licensed under a
 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
