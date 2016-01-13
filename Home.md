@@ -169,3 +169,8 @@ This step requires spm12. Convert thresholded statistics images from .nii.gz to 
 `Data=suit_map2surf('TD_for_flatmap.nii','space','SUIT','stats',@minORmax);`
 
 `suit_plotflatmap(Data,'threshold',2.3,'cscale',[2.3 5],'cmap',hot);`
+
+### 17. Loss map
+
+cat IDs.txt | while read -r ID || [[ -n "$ID" ]]; do fslmaths ${ID}_mean_fx -binv -mas SUIT_2mm_mask.nii.gz ${ID}_loss; done
+
