@@ -172,5 +172,5 @@ This step requires spm12. Convert thresholded statistics images from .nii.gz to 
 
 ### 17. Loss map
 
-cat IDs.txt | while read -r ID || [[ -n "$ID" ]]; do fslmaths ${ID}_mean_fx -binv -mas SUIT_2mm_mask.nii.gz ${ID}_loss; done
+`cat IDs.txt | while read -r ID || [[ -n "$ID" ]]; do fslmaths ${ID}_mean_fx -binv -mas SUIT_2mm_mask.nii.gz ${ID}_loss; done`
 
