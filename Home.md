@@ -87,7 +87,7 @@ Register each filtered_func volume to high-resolution anatomical space using fun
 
 ### 9. Reslice functional slices into SUIT space. 
 
-Use suit_reslice to reslice the functional image from anatomical space into SUIT space, using the deformation matrix found in step 5. Call reslice_louise.m on the cluster using a jobfile (see example_reslice_job) and a SimpleQueue call: `SimpleQueue gen 4.1 aj349 reslice1 job1 > job1.pbs` Split the jobfiles into manageable chunks--10-12 lines/subjects.
+Use suit_reslice to reslice the functional image from anatomical space into SUIT space, using the deformation matrix found in step 5. Call reslice_louise.m on the cluster using a jobfile (see example_reslice_job) and a SimpleQueue call: `SimpleQueue gen 4.1 USERNAME reslice1 job1 > job1.pbs` Split the jobfiles into manageable chunks--10-12 lines/subjects.
 
 **Output**
 
@@ -95,7 +95,7 @@ Use suit_reslice to reslice the functional image from anatomical space into SUIT
 
 ### 10. Re-merge functional slices and register mean functional to high-res.
 
-Use mergeFX_flirtmeanFX.sh (`source ~/.bashrc; cd /scratch/aj349/BIOPOINT_CRBLM/SCRIPTS/; ./mergeFX_flirtmeanFX.sh -I AC1445`) to merge the 3D functional slices in SUIT space back into a 4D image, and to register the mean_func image from the prestatistics FEAT directory into high-resolution anatomical space.
+Use mergeFX_flirtmeanFX.sh (`source ~/.bashrc; cd /PATH_TO_DIRECTORY/SCRIPTS/; ./mergeFX_flirtmeanFX.sh -I IDNUMBER`) to merge the 3D functional slices in SUIT space back into a 4D image, and to register the mean_func image from the prestatistics FEAT directory into high-resolution anatomical space.
 
 **Output**
 
