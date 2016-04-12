@@ -15,6 +15,8 @@ Documentation and download of the SUIT SPM toolbox, developed by J. Diedrichsen,
 
 # SUIT workflow
 
+This workflow assumes you have access to a high-performance computing cluster. Some of the steps are likely too resource-intensive to run without parallelization.
+
 ### 1. Convert to .nii
 
 Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
