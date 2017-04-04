@@ -19,7 +19,10 @@ This workflow assumes you have access to a high-performance computing cluster. S
 
 ### 1. Convert to .nii
 
-Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
+Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype.
+
+`fslchfiletype NIFTI NIFTI/$ID/anat_brain.nii.gz SUIT/$ID/anat_brain_suit.nii`
+ (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
 
 **Output**
 
