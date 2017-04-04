@@ -52,7 +52,7 @@ Open the cropped image and mask using fslview (see [gist](https://gist.github.co
 
 ### 5. Register cropped anatomical into SUIT template space
 
-Use suit_normalize to normalize the cropped, masked anatomical into SUIT space (see normalize.m).
+Use suit_normalize to normalize the cropped, masked anatomical into SUIT space (see normalize.m for just the basics, or suit_normalize.m called via suit_normalize.sbatch for a Slurm-compatible version).
 
 **Output**
 
