@@ -40,6 +40,7 @@ Set origin of anatomical image to anterior commissure. (See video guide [here](h
 Crop the anatomical and mask the cerebellum with `suit_isolate`. 
 
 The basic call:
+
 `suit_isolate('anat_brain_suit.nii', 'bb', [-76,76;-120,-6;-90,15])`
 
 Note the bounding box values ('bb') may require adjustment.
@@ -61,7 +62,14 @@ Open the cropped image and mask using fslview (see [gist](https://gist.github.co
 
 ### 5. Register cropped anatomical into SUIT template space
 
-Use suit_normalize to normalize the cropped, masked anatomical into SUIT space (see normalize.m for just the basics, or suit_normalize.m called via suit_normalize.sbatch for a Slurm-compatible version).
+Use suit_normalize to normalize the cropped, masked anatomical into SUIT space.
+
+The basics:
+
+`suit_normalize('c_anat_brain_suit.nii', 'mask', 'cerebellar_mask.nii');`
+
+The Slurm-compatible version:
+Call [suit_normalize.m](https://github.com/allisonjack/Cerebellum/blob/master/suit_normalize.m) via [suit_normalize.sbatch](https://github.com/allisonjack/Cerebellum/blob/master/suit_normalize.sbatch).
 
 **Output**
 
