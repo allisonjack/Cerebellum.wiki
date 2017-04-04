@@ -22,7 +22,6 @@ This workflow assumes you have access to a high-performance computing cluster. S
 Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype.
 
 `fslchfiletype NIFTI NIFTI/$ID/anat_brain.nii.gz SUIT/$ID/anat_brain_suit.nii`
- (see [gist](https://gist.github.com/allisonjack/f84c6f9ed7d71329a9ee)). 
 
 **Output**
 
@@ -38,7 +37,12 @@ Set origin of anatomical image to anterior commissure. (See video guide [here](h
 
 ### 3. Crop & mask anatomical
 
-Crop the anatomical and mask the cerebellum with `suit_isolate`. (See [gist](https://gist.github.com/allisonjack/12d7069bcbde0d368208) or suit_isolate.m, which can be run on a Slurm-based cluster by an sbatch call to suit_isolate.sbatch [see comments within file]). 
+Crop the anatomical and mask the cerebellum with `suit_isolate`. 
+The basic call:
+`suit_isolate('anat_brain_suit.nii', 'bb', [-76,76;-120,-6;-90,15])`
+The bounding box values ('bb') may require adjustment.
+
+If you are working on a cluster with Slurm, you can run suit_isolate.m via an sbatch call to suit_isolate.sbatch (see comments within file).
 
 **Output**
   
