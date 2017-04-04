@@ -44,7 +44,7 @@ The basic call:
 
 Note the bounding box values ('bb') may require adjustment.
 
-If you are working on a cluster with Slurm, you can run suit_isolate.m via an sbatch call to suit_isolate.sbatch (see comments within file).
+If you are working on a cluster with Slurm, you can run [suit_isolate.m](https://github.com/allisonjack/Cerebellum/blob/master/suit_isolate.m) via an sbatch call to [suit_isolate.sbatch](https://github.com/allisonjack/Cerebellum/blob/master/suit_isolate.sbatch) (see comments within file).
 
 **Output**
   
