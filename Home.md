@@ -35,7 +35,7 @@ Set origin of anatomical image to anterior commissure. (See video guide [here](h
 
 ### 3. Crop & mask anatomical
 
-Crop the anatomical and mask the cerebellum with `suit_isolate`. (See [gist](https://gist.github.com/allisonjack/12d7069bcbde0d368208) or suit_scripts.m). 
+Crop the anatomical and mask the cerebellum with `suit_isolate`. (See [gist](https://gist.github.com/allisonjack/12d7069bcbde0d368208) or suit_isolate.m, which can be run on a Slurm-based cluster by an sbatch call to suit_isolate.sbatch [see comments within file]). 
 
 **Output**
   
