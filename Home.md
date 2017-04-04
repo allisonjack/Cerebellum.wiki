@@ -38,9 +38,11 @@ Set origin of anatomical image to anterior commissure. (See video guide [here](h
 ### 3. Crop & mask anatomical
 
 Crop the anatomical and mask the cerebellum with `suit_isolate`. 
+
 The basic call:
 `suit_isolate('anat_brain_suit.nii', 'bb', [-76,76;-120,-6;-90,15])`
-The bounding box values ('bb') may require adjustment.
+
+Note the bounding box values ('bb') may require adjustment.
 
 If you are working on a cluster with Slurm, you can run suit_isolate.m via an sbatch call to suit_isolate.sbatch (see comments within file).
 
