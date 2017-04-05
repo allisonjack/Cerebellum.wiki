@@ -107,7 +107,11 @@ For use with Slurm:
 
 Register each filtered_func volume to high-resolution anatomical space using func2highres_pipeline.sh.
 
-For Slurm: call [func2highres.sbatch](https://github.com/allisonjack/Cerebellum/blob/master/func2highres.sbatch) with something like `sbatch --array=0-279 func2highres.sbatch` for a dataset with 280 volumes.
+For Slurm: call [func2highres.sbatch](https://github.com/allisonjack/Cerebellum/blob/master/func2highres.sbatch) with something like 
+
+`sbatch --array=0-279 func2highres.sbatch` 
+
+for a dataset with 280 volumes.
 
 **Output**
 
