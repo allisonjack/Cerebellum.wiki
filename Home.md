@@ -105,7 +105,30 @@ For use with Slurm:
 
 ### 8. Register functional slices into anatomical space.
 
-Register each filtered_func volume to high-resolution anatomical space using func2highres_pipeline.sh.
+Register each filtered_func volume to high-resolution anatomical space using flirt.
+
+The basics:
+
+    STUDYDIR=/PATH_TO_YOUR_DIRECTORY/USERNAME/STUDYNAME
+    FEATDIR=$STUDYDIR/ANALYSIS/PRESTATS_SUIT/$ID/${ID}.feat
+    SUITDIR=$STUDYDIR/ADULT/SUIT/$ID
+    FILTDIR=$SUITDIR/FILTERED_FX
+
+    MAT=$FEATDIR/reg/example_func2highres.mat
+    REF=$FEATDIR/reg/highres.nii.gz
+
+    #example volume number, zero-padded
+    i=0047
+
+    FX=$FILTDIR/filtered_func_data_${i}.nii.gz
+    FXTEMP=$FILTDIR/filtered_func_highres_${i}_temp.nii.gz
+
+    flirt -in $FX -applyxfm -init $MAT -out $FXTEMP -paddingsize 0.0 -interp trilinear -ref $REF
+    fslchfiletype NIFTI $FXTEMP $FILTDIR/filtered_func_highres_${i}.nii
+
+    rm $FXTEMP
+
+With a loop over volumes (not ideal!): [func2highres_pipeline.sh](https://github.com/allisonjack/Cerebellum/blob/master/func2highres_pipeline.sh).
 
 For Slurm: call [func2highres.sbatch](https://github.com/allisonjack/Cerebellum/blob/master/func2highres.sbatch) with something like 
 
