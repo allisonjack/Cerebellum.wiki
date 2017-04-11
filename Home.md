@@ -171,6 +171,14 @@ Use reslice_meanfx.m to reslice the mean_func image into SUIT space. This is nec
 
 Use FSL's SUSAN (suit_smooth.sh) to spatially smooth the 4D functional image in SUIT space. This is necessary for prewhitening to run correctly in the level one statistics + poststatistics analysis. 
 
+Note, if you encounter a segfault at this stage your image may contain NaN's. You can check if an image contains NaN's with:
+
+`fslmaths $INPUT -nanm ${INPUT}_nanm; fslview ${INPUT}_nanm -l Red`
+
+Which will allow you to see NaN voxels highlighted in red. This can be fixed by converting the NaN's to 0's:
+
+`fslmaths $INPUT -nan $INPUT`
+
 **Output**
 
 * Preprocessed, smoothed functional data in SUIT space. **filtered_func_suit_smooth.nii.gz**
