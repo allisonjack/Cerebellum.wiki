@@ -29,7 +29,19 @@ Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype
 
 ### 2. Set origin
 
-Set origin of anatomical image to anterior commissure. (See video guide [here](https://www.youtube.com/watch?v=AwNJAUKLhqY)). Do this by opening SPM in MATLAB using `spm fmri` and clicking "Display" on the GUI. Select your anat_brain_suit.nii file. Having manually moved the crosshair onto the anterior commissure, look at the crosshair position in mm. Swap the sign of the coordinates and input into the "right," "forward," and "up" fields. For example, if you found the AC at -1.2, 3.4, -5.6, you would enter 1.2, -3.4, and 5.6 into the right, forward, and up fields, respectively. Then, in the crosshair position "mm" field, type "0 0 0." Select "reorient images" and select the anatomical file. 
+Set origin of anatomical image to anterior commissure. (See video guide [here](https://www.youtube.com/watch?v=AwNJAUKLhqY)). 
+
+#### Set origin using SPM/MATLAB
+
+Do this by opening SPM in MATLAB using `spm fmri` and clicking "Display" on the GUI. Select your anat_brain_suit.nii file. Having manually moved the crosshair onto the anterior commissure, look at the crosshair position in mm. Swap the sign of the coordinates and input into the "right," "forward," and "up" fields. For example, if you found the AC at -1.2, 3.4, -5.6, you would enter 1.2, -3.4, and 5.6 into the right, forward, and up fields, respectively. Then, in the crosshair position "mm" field, type "0 0 0." Select "reorient images" and select the anatomical file. 
+
+#### Set origin using FSL/BASH/R
+
+Open a new csv file and call it desired_origin_coordinates_mm.csv. Set up four columns: ID, new.mm.x, new.mm.y, and new.mm.z
+
+Open your T1 image(s) with a viewer (e.g., fsleyes). Find and record the current mm coordinate of the anterior commissure, along with the subject ID, in your csv file. 
+
+You can now use set_origin.sh (which calls sform_table.R) to set the origin of your images.
 
 **Output**
 
