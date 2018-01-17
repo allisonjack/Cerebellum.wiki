@@ -41,7 +41,7 @@ Open a new csv file and call it desired_origin_coordinates_mm.csv. Set up four c
 
 Open your T1 image(s) with a viewer (e.g., fsleyes). Find and record the current mm coordinate of the anterior commissure, along with the subject ID, in your csv file. 
 
-You can now use [set_origin.sh](https://github.com/allisonjack/Cerebellum/blob/master/set_origin.sh) (which calls [sform_table.R](https://github.com/allisonjack/Cerebellum/blob/master/sform_table.R) to set the origin of your images.
+You can now use [origin_set.sh](https://github.com/allisonjack/Cerebellum/blob/master/origin_set.sh) (which calls [sform_table.R](https://github.com/allisonjack/Cerebellum/blob/master/sform_table.R) to set the origin of your images.
 
 **Output**
 
