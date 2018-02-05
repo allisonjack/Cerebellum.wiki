@@ -268,3 +268,28 @@ Find the transformation from native to SUIT space:
 Reslice the GM probability image into SUIT space:
 
 `suit_reslice('GM_prob.nii', 'mc_anat_brain_suit_snc.mat')`
+
+Here we start to adapt the end of the fslvbm protocol so we can use randomise for statistical inference:
+    #!/bin/bash
+
+    #merge individual GM probability images in the -t dimension, take mean across -t dim, thresh
+    #above 0 and binarize to create a merged 4D mask
+
+    STUDYDIR=/Users/allisonjack/Documents/CDD_R01/SUIT
+
+    cat $STUDYDIR/SUIT_IDs.txt | while read ID || [ -n "$ID" ]; do
+      INPUT=$STUDYDIR/$ID/wsuit_mGM_prob.nii
+      printf "$INPUT " >> $STUDYDIR/gm_merg_tmp.txt
+    done
+
+    GMIN=$(cat $STUDYDIR/gm_merg_tmp.txt)
+    fslmerge -t GM_merg $GMIN
+    fslmaths GM_merg -Tmean -thr 0.01 -bin GM_mask -odt char
+
+    #smooth with FWHM kernel of 4mm
+    # to get sigma: 4/2.3548 = 1.698658
+    fslmaths $INPUT -s 1.698658 ${INPUT}_FWHM_4mm
+
+    #randomise with variance smoothing
+    randomise -i ${INPUT}_FWHM_4mm -o $I{INPUT}_FWHM_4mm_masked_V -m GM_mask -d design.mat -t design.con -V
+
