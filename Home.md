@@ -292,5 +292,5 @@ Here we adapt the fslvbm_3_proc code so we can use randomise for statistical inf
     fslmaths $INPUT -s 1.698658 ${INPUT}_FWHM_4mm
 
     #randomise with variance smoothing
-    randomise -i ${INPUT}_FWHM_4mm -o $I{INPUT}_FWHM_4mm_masked_V -m GM_mask -d design.mat -t design.con -V
+    randomise -i ${INPUT}_FWHM_4mm -o ${INPUT}_FWHM_4mm_masked_V -m GM_mask -d design.mat -t design.con -V
 
