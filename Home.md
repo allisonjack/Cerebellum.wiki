@@ -269,7 +269,7 @@ Reslice the GM probability image into SUIT space:
 
 `suit_reslice('GM_prob.nii', 'mc_anat_brain_suit_snc.mat')`
 
-Here we start to adapt the end of the fslvbm protocol so we can use randomise for statistical inference:
+Here we adapt the fslvbm_3_proc code so we can use randomise for statistical inference:
 
     #!/bin/bash
 
