@@ -251,3 +251,20 @@ This step requires spm12. Convert thresholded statistics images from .nii.gz to 
 
 `cat IDs.txt | while read -r ID || [[ -n "$ID" ]]; do fslmaths ${ID}_mean_fx -binv -mas SUIT_2mm_mask.nii.gz ${ID}_loss; done`
 
+### 18. VBM workflow
+
+Segment cropped anatomical image in spm. Copy the pcereb mask `cp c_anat_brain_suit_pcereb.nii c_anat_brain_suit_pcereb_corr.nii` to work on so you don't end up overwriting masks in the wrong directory like an idiot. Correct the cropped GM image in fsleyes.
+
+`fsleyes c_anat_brain_suit.nii c1c_anat_brain_suit.nii -cm Blue-LightBlue c_anat_brain_suit_pcereb_corr.nii -cm Red -a 25` 
+
+Make a corrected, cerebellar-masked GM probability image:
+
+`fslmaths c1c_anat_brain_suit.nii -mas c_anat_brain_suit_pcereb_corr.nii GM_prob`
+
+Find the transformation from native to SUIT space:
+
+`suit_normalize('c_anat_brain_suit.nii', 'mask', 'c_anat_brain_suit_pcereb_corr.nii')`
+
+Reslice the GM probability image into SUIT space:
+
+`suit_reslice()`
