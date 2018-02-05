@@ -294,3 +294,6 @@ Here we adapt the fslvbm_3_proc code so we can use randomise for statistical inf
     #randomise with variance smoothing
     randomise -i ${INPUT}_FWHM_4mm -o ${INPUT}_FWHM_4mm_masked_V -m GM_mask -d design.mat -t design.con -V
 
+    rm $STUDYDIR/gm_merg_tmp.txt
+
+
