@@ -287,20 +287,19 @@ Here we adapt the fslvbm_3_proc code so we can use randomise for statistical inf
     STUDYDIR=/Users/allisonjack/Documents/CDD_R01/SUIT
 
     cat $STUDYDIR/SUIT_IDs.txt | while read ID || [ -n "$ID" ]; do
-      INPUT=$STUDYDIR/$ID/wsuit_mGM_prob.nii
+      INPUT=$STUDYDIR/$ID/wcmGM_prob.nii
       printf "$INPUT " >> $STUDYDIR/gm_merg_tmp.txt
     done
 
     GMIN=$(cat $STUDYDIR/gm_merg_tmp.txt)
+
     fslmerge -t GM_merg $GMIN
-    fslmaths GM_merg -Tmean -thr 0.01 -bin GM_mask -odt char
+    fslmaths GM_merg -Tmean -nan -thr 0.01 -bin GM_mask -odt char
 
     #smooth with FWHM kernel of 4mm
     # to get sigma: 4/2.3548 = 1.698658
-    fslmaths $INPUT -s 1.698658 ${INPUT}_FWHM_4mm
 
-    #randomise with variance smoothing
-    randomise -i ${INPUT}_FWHM_4mm -o ${INPUT}_FWHM_4mm_masked_V -m GM_mask -d design.mat -t design.con -V
+    fslmaths GM_merg -s 1.698658 GM_merg_FWHM_4mm
 
     rm $STUDYDIR/gm_merg_tmp.txt
 
