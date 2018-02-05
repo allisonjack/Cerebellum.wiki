@@ -267,4 +267,4 @@ Find the transformation from native to SUIT space:
 
 Reslice the GM probability image into SUIT space:
 
-`suit_reslice()`
+`suit_reslice('GM_prob.nii', 'mc_anat_brain_suit_snc.mat')`
