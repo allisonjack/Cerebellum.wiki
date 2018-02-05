@@ -270,6 +270,7 @@ Reslice the GM probability image into SUIT space:
 `suit_reslice('GM_prob.nii', 'mc_anat_brain_suit_snc.mat')`
 
 Here we start to adapt the end of the fslvbm protocol so we can use randomise for statistical inference:
+
     #!/bin/bash
 
     #merge individual GM probability images in the -t dimension, take mean across -t dim, thresh
