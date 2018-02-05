@@ -59,6 +59,12 @@ Note the bounding box values ('bb') may require adjustment.
 
 If you are working on a cluster with Slurm, you can run [suit_isolate.m](https://github.com/allisonjack/Cerebellum/blob/master/suit_isolate.m) via an sbatch call to [suit_isolate.sbatch](https://github.com/allisonjack/Cerebellum/blob/master/suit_isolate.sbatch) (see comments within file).
 
+#### suit_isolate_seg
+
+The new and improved isolation algorithm can only be used in SPM12. 
+
+If you are working on a cluster with Slurm, you can run [suit_isolate_seg.m](https://github.com/allisonjack/Cerebellum/blob/master/suit_isolate_seg.m) via an sbatch call to [suit_isolate_seg.sbatch](https://github.com/allisonjack/Cerebellum/blob/master/suit_isolate_seg.sbatch) (see comments within file).
+
 **Output**
   
 * Cropped anatomical image: **c_anat_brain_suit.nii**
