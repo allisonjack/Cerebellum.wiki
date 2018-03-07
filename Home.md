@@ -72,7 +72,17 @@ If you are working on a cluster with Slurm, you can run [suit_isolate_seg.m](htt
 
 ### 4. Correct cerebellar mask
 
-Open the cropped image and mask using fslview (see [gist](https://gist.github.com/allisonjack/e1d35f07f033f37798fa)). You can look at the documentation for fslview [here](http://fsl.fmrib.ox.ac.uk/fsl/fslview/). You can also use fsleyes as fslview is now deprecated (documentation for fsleyes [here](https://users.fmrib.ox.ac.uk/~paulmc/fsleyes/userdoc/latest/)). Your c_anat_brain_suit.nii image will be your base image, and c_anat_brain_suit_pcereb_corr.nii will be the overlay. In the GUI, you can change the color of the overlay by opening the information dialog box by clicking on the small "i" in the navy blue circle at the bottom of the application. Color options are listed under the "lookup table options". Transparency can be adjusted using the slider at the bottom of the application. To edit the cerebellar mask, select the c_anat_brain_suit_pcereb_corr image in the overlay settings box at the bottom of the screen. Unlock the mask by de-selecting the padlock checkbox. Access the editing tools by clicking on the pencil icon at the top. Save the corrected mask as "c_anat_brain_suit_pcereb_corr_manual". Convert to correct filetype: `fslchfiletype NIFTI c_anat_brain_suit_pcereb_corr_manual cerebellar_mask.nii`. 
+Open the cropped image and mask using fsleyes:
+
+`fsleyes c_anat_brain_suit c_anat_brain_suit_pcereb_corr -cm Red -a 30`
+
+Documentation for fsleyes can be found[here](https://users.fmrib.ox.ac.uk/~paulmc/fsleyes/userdoc/latest/). Your c_anat_brain_suit.nii image will be your base image, and c_anat_brain_suit_pcereb_corr.nii will be the overlay. In the GUI, you can change the color of the overlay by clicking on it in the overlay list at the bottom of the application and then choosing the color from the dropdown menu at top right. Transparency can be adjusted using the opacity slider at the top of the application. 
+
+First, make a copy of the cerebellar mask to work on. Select the c_anat_brain_suit_pcereb_corr image in the overlay list at the bottom of the screen. Go to Overlay > Copy. In the dialog box that appears, select "Copy display properties." Select the new mask that appears (c_anat_brain_suit_pcereb_corr_copy). In the window at top left of the application you can change the name of the mask. Change the file name to "c_anat_brain_suit_pcereb_corr_manual." 
+
+Go to Tools > Edit Mode. You can use the pencil and eraser icons to add to or remove parts of the mask. You can control how large your pencil/eraser tool is by adjusting the selection size (larger number: more voxels affected). Be sure to save your work regularly. 
+
+When you are satisfied with your corrected mask, close fsleyes and convert to correct filetype: `fslchfiletype NIFTI c_anat_brain_suit_pcereb_corr_manual cerebellar_mask.nii`. 
 
 **Output**
 
