@@ -23,6 +23,8 @@ Convert skull-stripped anatomical image from .nii.gz to .nii using fslchfiletype
 
 `fslchfiletype NIFTI NIFTI/$ID/anat_brain.nii.gz SUIT/$ID/anat_brain_suit.nii`
 
+`fslchfiletype NIFTI 70303_anat.nii.gz 70303_anat.nii`
+
 **Output**
 
 * Skull-stripped anatomical image in .nii format: **anat_brain_suit.nii**
