@@ -11,7 +11,7 @@ Creative Commons Attribution-NonCommercial-ShareAlike License</a>.
 # How to use SUIT
 
 ## Online Documentation
-Documentation and download of the SUIT SPM toolbox, developed by J. Diedrichsen, available [here](http://www.icn.ucl.ac.uk/motorcontrol/imaging/suit.htm).
+Documentation and download of the SUIT SPM toolbox, developed by J. Diedrichsen, available [here](http://www.diedrichsenlab.org/imaging/suit.htm).
 
 # SUIT workflow
 
